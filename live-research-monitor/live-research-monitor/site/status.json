@@ -1,0 +1,86 @@
+{
+  "updated": "2026-12-17 09:46 UTC",
+  "offline": false,
+  "checks": [
+    {
+      "guard": 1,
+      "name": "price-freshness",
+      "passed": true,
+      "severity": "fail",
+      "detail": "newest priced bar is 0.2 days old"
+    },
+    {
+      "guard": 1,
+      "name": "post-freshness",
+      "passed": false,
+      "severity": "warn",
+      "detail": "newest Iran post is 10.5 days old (threshold 10d - may be calm, or mirror stale)"
+    },
+    {
+      "guard": 2,
+      "name": "coverage",
+      "passed": "True",
+      "severity": "fail",
+      "detail": "15167 hourly rows, 49% with gold returns"
+    },
+    {
+      "guard": 3,
+      "name": "timezone-spotcheck",
+      "passed": true,
+      "severity": "fail",
+      "detail": "all known events align"
+    },
+    {
+      "guard": 4,
+      "name": "classifier-drift",
+      "passed": "True",
+      "severity": "warn",
+      "detail": "52% of recent posts match zero keywords (alert above 85%)"
+    },
+    {
+      "guard": 5,
+      "name": "lookahead",
+      "passed": true,
+      "severity": "fail",
+      "detail": "0 future-dated rows; sorted=True"
+    },
+    {
+      "guard": 7,
+      "name": "reproduction",
+      "passed": true,
+      "severity": "fail",
+      "detail": "frozen results reproduce the paper"
+    },
+    {
+      "guard": 6,
+      "name": "narrative-numbers",
+      "passed": true,
+      "severity": "fail",
+      "detail": "all headline numbers present in brief"
+    }
+  ],
+  "ok": true,
+  "error": null,
+  "ingest": {
+    "offline": false,
+    "hourly_rows": 15167,
+    "daily_rows": 580,
+    "n_posts": 569,
+    "newest_post_utc": "2026-12-06 21:27:28+00:00",
+    "label_counts": {
+      "NEUTRAL": 420,
+      "NEGATIVE": 87,
+      "POSITIVE": 62
+    }
+  },
+  "facts": {
+    "updated": "2026-12-17 09:46 UTC",
+    "regime_state": "CALM-LIKE",
+    "tci": 17.1,
+    "calm_tci": 18.8,
+    "oil_pos_car": -1.245,
+    "tr_n": 65,
+    "hit_rate": "52%",
+    "newest_post": "2026-12-06 21:27:28+00:00"
+  }
+}

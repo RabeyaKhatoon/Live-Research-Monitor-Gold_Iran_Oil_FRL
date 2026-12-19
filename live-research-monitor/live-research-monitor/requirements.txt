@@ -1,0 +1,13 @@
+# Pinned-ish dependencies (safeguard #7 catches any result drift from an upgrade).
+# Core — required.
+numpy>=2.0,<3
+pandas>=2.2,<3
+requests>=2.31
+yfinance>=0.2.40
+# Optional — DCC-GARCH placebo and extended checks (not needed for the Tier-1 dashboard).
+scipy>=1.11
+# Optional — enables the LLM second-opinion + brief. Leave installed; it is a no-op
+# unless ANTHROPIC_API_KEY is set (see config.LLM_ENABLED_ENV).
+anthropic>=0.40
+# Dev only.
+pytest>=8.0
