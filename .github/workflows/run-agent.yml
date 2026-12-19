@@ -1,29 +1,23 @@
-# ---------------------------------------------------------------------------
-# run-agent.yml — the "engine". GitHub Actions wakes up on this schedule, runs
-# the agent, and publishes the dashboard to GitHub Pages. This file IS the timer.
+# run-agent.yml — the scheduler. It auto-detects the folder that holds the project
+# (the one containing requirements.txt), so it works whether the files sit at the
+# repository root or inside a subfolder. It rebuilds the dashboard and publishes it
+# to GitHub Pages.
 #
-# To change how often it runs, edit the cron line below. To run it by hand, use
-# the "Run workflow" button on the Actions tab (that is the workflow_dispatch trigger).
-#
-# One-time setup in the repo's Settings:
-#   * Settings > Pages > Source = "GitHub Actions"
-#   * Settings > Secrets and variables > Actions > add ANTHROPIC_API_KEY (optional;
-#     without it the dashboard still works, it just uses the templated brief).
-# ---------------------------------------------------------------------------
+# To change how often it runs, edit the cron line below. To run it by hand, use the
+# "Run workflow" button on the Actions tab.
 name: run-oil-monitor
 
 on:
   schedule:
-    - cron: "15 * * * 1-5"      # hourly at :15 past (UTC), Monday-Friday only. Edit to taste.
+    - cron: "15 * * * 1-5"      # hourly at :15 past (UTC), Monday-Friday only
   workflow_dispatch: {}         # manual "Run workflow" button
 
-# The agent commits the track record and publishes Pages, so it needs write access.
 permissions:
   contents: write
   pages: write
   id-token: write
 
-concurrency:                    # never let two scheduled runs overlap
+concurrency:
   group: oil-monitor
   cancel-in-progress: false
 
@@ -41,21 +35,30 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Find the project folder (the one containing requirements.txt)
+        id: proj
+        run: |
+          DIR=$(find . -name requirements.txt -type f | head -n1 | xargs dirname | sed 's|^\./||')
+          [ -z "$DIR" ] && DIR="."
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          echo "Project folder detected: $DIR"
+
       - name: Install dependencies
+        working-directory: ${{ steps.proj.outputs.dir }}
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Run the agent (fetch fresh data, validate, publish)
+        working-directory: ${{ steps.proj.outputs.dir }}
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          # Exit code 1 = a blocking safeguard failed; the step fails and emails you,
-          # and site/index.html is left untouched (previous page stays live).
           python -m agent.run_agent --cache ts_archive.json
 
       - name: Commit the updated track record and dashboard
-        if: ${{ always() }}      # commit even on a warn run so the status strip updates
+        if: ${{ always() }}
+        working-directory: ${{ steps.proj.outputs.dir }}
         run: |
           git config user.name  "oil-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -67,7 +70,7 @@ jobs:
         if: ${{ success() }}
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: ${{ steps.proj.outputs.dir }}/site
 
       - name: Deploy to GitHub Pages
         if: ${{ success() }}
