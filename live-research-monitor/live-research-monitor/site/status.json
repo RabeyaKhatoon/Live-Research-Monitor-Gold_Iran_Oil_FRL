@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 09:46 UTC",
+  "updated": "2026-12-19 21:28 UTC",
   "offline": false,
   "checks": [
     {
@@ -7,21 +7,21 @@
       "name": "price-freshness",
       "passed": true,
       "severity": "fail",
-      "detail": "newest priced bar is 0.2 days old"
+      "detail": "newest priced bar is 1.3 days old"
     },
     {
       "guard": 1,
       "name": "post-freshness",
-      "passed": false,
+      "passed": true,
       "severity": "warn",
-      "detail": "newest Iran post is 10.5 days old (threshold 10d - may be calm, or mirror stale)"
+      "detail": "newest Iran post is 9.4 days old (threshold 10d - may be calm, or mirror stale)"
     },
     {
       "guard": 2,
       "name": "coverage",
       "passed": "True",
       "severity": "fail",
-      "detail": "15167 hourly rows, 49% with gold returns"
+      "detail": "15102 hourly rows, 49% with gold returns"
     },
     {
       "guard": 3,
@@ -35,7 +35,7 @@
       "name": "classifier-drift",
       "passed": "True",
       "severity": "warn",
-      "detail": "52% of recent posts match zero keywords (alert above 85%)"
+      "detail": "59% of recent posts match zero keywords (alert above 85%)"
     },
     {
       "guard": 5,
@@ -63,24 +63,24 @@
   "error": null,
   "ingest": {
     "offline": false,
-    "hourly_rows": 15167,
-    "daily_rows": 580,
-    "n_posts": 569,
-    "newest_post_utc": "2026-12-06 21:27:28+00:00",
+    "hourly_rows": 15102,
+    "daily_rows": 582,
+    "n_posts": 571,
+    "newest_post_utc": "2026-12-10 11:12:19+00:00",
     "label_counts": {
-      "NEUTRAL": 420,
+      "NEUTRAL": 422,
       "NEGATIVE": 87,
       "POSITIVE": 62
     }
   },
   "facts": {
-    "updated": "2026-12-17 09:46 UTC",
+    "updated": "2026-12-19 21:28 UTC",
     "regime_state": "CALM-LIKE",
-    "tci": 17.1,
-    "calm_tci": 18.8,
+    "tci": 16.5,
+    "calm_tci": 18.6,
     "oil_pos_car": -1.245,
     "tr_n": 65,
     "hit_rate": "52%",
-    "newest_post": "2026-12-06 21:27:28+00:00"
+    "newest_post": "2026-12-10 11:12:19+00:00"
   }
 }
