@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# run-agent.yml — the "engine". GitHub Actions wakes up on this schedule, runs
+# the agent, and publishes the dashboard to GitHub Pages. This file IS the timer.
+#
+# To change how often it runs, edit the cron line below. To run it by hand, use
+# the "Run workflow" button on the Actions tab (that is the workflow_dispatch trigger).
+#
+# One-time setup in the repo's Settings:
+#   * Settings > Pages > Source = "GitHub Actions"
+#   * Settings > Secrets and variables > Actions > add ANTHROPIC_API_KEY (optional;
+#     without it the dashboard still works, it just uses the templated brief).
+# ---------------------------------------------------------------------------
+name: run-oil-monitor
+
+on:
+  schedule:
+    - cron: "15 * * * 1-5"      # hourly at :15 past (UTC), Monday-Friday only. Edit to taste.
+  workflow_dispatch: {}         # manual "Run workflow" button
+
+# The agent commits the track record and publishes Pages, so it needs write access.
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:                    # never let two scheduled runs overlap
+  group: oil-monitor
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run the agent (fetch fresh data, validate, publish)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
+        run: |
+          # Exit code 1 = a blocking safeguard failed; the step fails and emails you,
+          # and site/index.html is left untouched (previous page stays live).
+          python -m agent.run_agent --cache ts_archive.json
+
+      - name: Commit the updated track record and dashboard
+        if: ${{ always() }}      # commit even on a warn run so the status strip updates
+        run: |
+          git config user.name  "oil-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A logs/ site/ data/live/ || true
+          git commit -m "agent run $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+          git push || echo "nothing to push"
+
+      - name: Upload Pages artifact
+        if: ${{ success() }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        if: ${{ success() }}
+        uses: actions/deploy-pages@v4
