@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21 15:27 UTC",
+  "updated": "2026-12-21 23:02 UTC",
   "offline": false,
   "checks": [
     {
@@ -7,14 +7,14 @@
       "name": "price-freshness",
       "passed": true,
       "severity": "fail",
-      "detail": "newest priced bar is 0.5 days old"
+      "detail": "newest priced bar is 0.8 days old"
     },
     {
       "guard": 1,
       "name": "post-freshness",
       "passed": false,
       "severity": "warn",
-      "detail": "newest Iran post is 11.2 days old (threshold 10d - may be calm, or mirror stale)"
+      "detail": "newest Iran post is 11.5 days old (threshold 10d - may be calm, or mirror stale)"
     },
     {
       "guard": 2,
@@ -74,7 +74,7 @@
     }
   },
   "facts": {
-    "updated": "2026-12-21 15:28 UTC",
+    "updated": "2026-12-21 23:03 UTC",
     "regime_state": "CALM-LIKE",
     "tci": 17.1,
     "calm_tci": 19.3,
