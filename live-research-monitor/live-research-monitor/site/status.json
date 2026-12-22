@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 03:57 UTC",
+  "updated": "2026-12-22 11:40 UTC",
   "offline": false,
   "checks": [
     {
@@ -7,21 +7,21 @@
       "name": "price-freshness",
       "passed": true,
       "severity": "fail",
-      "detail": "newest priced bar is 0.0 days old"
+      "detail": "newest priced bar is 0.3 days old"
     },
     {
       "guard": 1,
       "name": "post-freshness",
       "passed": false,
       "severity": "warn",
-      "detail": "newest Iran post is 11.7 days old (threshold 10d - may be calm, or mirror stale)"
+      "detail": "newest Iran post is 12.0 days old (threshold 10d - may be calm, or mirror stale)"
     },
     {
       "guard": 2,
       "name": "coverage",
       "passed": "True",
       "severity": "fail",
-      "detail": "15139 hourly rows, 49% with gold returns"
+      "detail": "15140 hourly rows, 49% with gold returns"
     },
     {
       "guard": 3,
@@ -63,7 +63,7 @@
   "error": null,
   "ingest": {
     "offline": false,
-    "hourly_rows": 15139,
+    "hourly_rows": 15140,
     "daily_rows": 585,
     "n_posts": 571,
     "newest_post_utc": "2026-12-10 11:12:19+00:00",
@@ -74,7 +74,7 @@
     }
   },
   "facts": {
-    "updated": "2026-12-22 03:57 UTC",
+    "updated": "2026-12-22 11:40 UTC",
     "regime_state": "CALM-LIKE",
     "tci": 16.5,
     "calm_tci": 18.6,
