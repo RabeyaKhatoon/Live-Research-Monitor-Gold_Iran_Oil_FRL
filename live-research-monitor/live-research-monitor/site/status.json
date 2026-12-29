@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 09:39 UTC",
+  "updated": "2026-12-29 18:04 UTC",
   "offline": false,
   "checks": [
     {
@@ -7,14 +7,14 @@
       "name": "price-freshness",
       "passed": true,
       "severity": "fail",
-      "detail": "newest priced bar is 0.2 days old"
+      "detail": "newest priced bar is 0.6 days old"
     },
     {
       "guard": 1,
       "name": "post-freshness",
       "passed": true,
       "severity": "warn",
-      "detail": "newest Iran post is 0.6 days old (threshold 10d - may be calm, or mirror stale)"
+      "detail": "newest Iran post is 0.2 days old (threshold 10d - may be calm, or mirror stale)"
     },
     {
       "guard": 2,
@@ -35,7 +35,7 @@
       "name": "classifier-drift",
       "passed": "True",
       "severity": "warn",
-      "detail": "56% of recent posts match zero keywords (alert above 85%)"
+      "detail": "54% of recent posts match zero keywords (alert above 85%)"
     },
     {
       "guard": 5,
@@ -65,22 +65,22 @@
     "offline": false,
     "hourly_rows": 15326,
     "daily_rows": 593,
-    "n_posts": 577,
-    "newest_post_utc": "2026-12-28 18:23:45+00:00",
+    "n_posts": 578,
+    "newest_post_utc": "2026-12-29 14:27:30+00:00",
     "label_counts": {
       "NEUTRAL": 426,
       "NEGATIVE": 88,
-      "POSITIVE": 63
+      "POSITIVE": 64
     }
   },
   "facts": {
-    "updated": "2026-12-29 09:39 UTC",
+    "updated": "2026-12-29 18:04 UTC",
     "regime_state": "CALM-LIKE",
     "tci": 17.4,
     "calm_tci": 19.3,
     "oil_pos_car": -1.245,
     "tr_n": 67,
     "hit_rate": "54%",
-    "newest_post": "2026-12-28 18:23:45+00:00"
+    "newest_post": "2026-12-29 14:27:30+00:00"
   }
 }
